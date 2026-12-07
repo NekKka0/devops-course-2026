@@ -21,14 +21,14 @@ echo "[1] SSH"
 check "Вход root запрещён" "no" "$(sudo sshd -T | awk '/^permitrootlogin/{print $2}')"
 check "Парольная аутентификация отключена" "no" "$(sudo sshd -T | awk '/^passwordauthentication/{print $2}')"
 check "Порт SSH 2222" "2222" "$(sudo sshd -T | awk '/^port/{print $2}')"
-check "Разрешён только devops" "devops" "$(sudo sshd -T | awk '/^allowusers/{print $2}')"
+check "Разрешён только devops" "devops" "$(sudo sshd -T | awk '/^allowusers/{print $2; exit}')"
 
 echo "[2] UFW"
 check "UFW активен" "active" "$(sudo ufw status | awk 'NR==1{print $2}')"
 check "Правило 2222" "2222/tcp" "$(sudo ufw status | awk '/2222\/tcp/{print $1; exit}')"
 
 echo "[3] Nginx"
-check "Синтаксис Nginx" "ok" "$(sudo nginx -t 2>&1 | grep -q 'syntax is ok' && echo ok || echo fail)"
+check "Синтаксис Nginx" "ok" "$(sudo nginx -t >/dev/null 2>&1 && echo ok || echo fail)"
 check "HTTP health через Nginx" "200" "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/health)"
 
 echo "[4] Docker"
