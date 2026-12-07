@@ -1,5 +1,5 @@
 ---
-app_image: "ghcr.io/nekka0/devops-ci-app"
+app_image: "ghcr.io/nekkka0/devops-ci-app"
 app_tag: "4307312ee84138f7ffc953f87e2b23c9597765c5"
 app_container_name: "devops-ci-app"
 app_host_port: 5000
